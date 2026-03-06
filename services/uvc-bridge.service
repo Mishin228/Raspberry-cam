@@ -1,0 +1,18 @@
+[Unit]
+Description=RPi UVC Camera Bridge v2
+After=uvc-gadget.service network.target
+Requires=uvc-gadget.service
+
+[Service]
+Type=simple
+# ВАЖНО: User должен совпадать с реальным юзером RPi (не pi!)
+User=qqolld
+EnvironmentFile=/home/qqolld/camera/config.env
+ExecStart=/bin/bash /home/qqolld/camera/bridge/bridge.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

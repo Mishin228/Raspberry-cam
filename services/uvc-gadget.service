@@ -1,0 +1,15 @@
+[Unit]
+Description=RPi UVC Gadget Setup v2
+After=local-fs.target
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# ВАЖНО: путь должен совпадать с реальным юзером (не pi!)
+EnvironmentFile=/home/qqolld/camera/config.env
+ExecStart=/bin/bash /home/qqolld/camera/gadget/setup.sh
+ExecStop=/bin/bash -c 'echo "" > /sys/kernel/config/usb_gadget/rpicam/UDC 2>/dev/null || true'
+
+[Install]
+WantedBy=multi-user.target
